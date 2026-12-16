@@ -91,13 +91,9 @@ variable "cluster_role_name" {
   default     = "humanitec-deploy-access"
 }
 variable "cluster_values" {
-  description = "Driver input values of the Resource Definition. Their keys depend on `driver_type`, see the Driver documentation at https://developer.humanitec.com/platform-orchestrator/docs/integration-and-extensions/drivers/k8-drivers/. Must contain the key `name` with the name of the cluster. Entries with a `null` value are omitted so that the Driver default applies."
+  description = "Driver input values of the Resource Definition. Their keys depend on `driver_type`, see the Driver documentation at https://developer.humanitec.com/platform-orchestrator/docs/integration-and-extensions/drivers/k8-drivers/. Entries with a `null` value are omitted so that the Driver default applies."
   type        = any
   nullable    = false
-  validation {
-    condition     = try(trimspace(var.cluster_values["name"]), "") != ""
-    error_message = "cluster_values must contain the key name with the name of the cluster."
-  }
 }
 variable "cluster_secrets" {
   description = "Driver input secrets of the Resource Definition, e.g. `credentials` for the Driver `humanitec/k8s-cluster`. Their keys depend on `driver_type`, see the Driver documentation at https://developer.humanitec.com/platform-orchestrator/docs/integration-and-extensions/drivers/k8-drivers/. If `enable_agent` is `true`, the module adds the key `agent_url`."

@@ -87,34 +87,13 @@ run "rejects_empty_subject_name" {
   expect_failures = [var.cluster_access_subject_name]
 }
 
-run "rejects_cluster_values_without_name" {
+run "accepts_cluster_values_without_name" {
   command = plan
 
   variables {
-    cluster_values = { region = "eu-central-1" }
+    driver_type    = "humanitec/k8s-cluster"
+    cluster_values = { cluster_data = { server = "https://example.com" } }
   }
-
-  expect_failures = [var.cluster_values]
-}
-
-run "rejects_cluster_values_with_empty_name" {
-  command = plan
-
-  variables {
-    cluster_values = { name = " " }
-  }
-
-  expect_failures = [var.cluster_values]
-}
-
-run "rejects_cluster_values_with_null_name" {
-  command = plan
-
-  variables {
-    cluster_values = { name = null }
-  }
-
-  expect_failures = [var.cluster_values]
 }
 
 run "rejects_duplicate_resource_definition_criteria" {
